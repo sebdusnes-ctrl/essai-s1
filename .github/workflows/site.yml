@@ -1,0 +1,73 @@
+# Construit et publie le site de la section : chaque matin, et à chaque modification dans l'espace admin.
+# Les fiches, les stages et le programme viennent du dépôt commun ; ce dépôt-ci ne garde que vos contenus.
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contenu/**"
+      - "reglages.yaml"
+  schedule:
+    - cron: "40 5 * * *"   # après le relevé des stages du dépôt commun
+  workflow_dispatch:         # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    # Le modèle lui-même n'est pas un site : seules ses copies se construisent.
+    if: github.repository != 'sebdusnes-ctrl/site-s1-modele'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Paris
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/checkout@v5
+        with:
+          repository: sebdusnes-ctrl/fiches-snes
+          path: _commun
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r _commun/requirements.txt
+
+      - name: Construction
+        run: python _commun/outils/s1.py construire
+
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Site reconstruit"
+            git pull --rebase
+            git push
+          fi
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Points à relire
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python _commun/outils/s1.py prevenir
+
+      - name: Courriels (si la liste de diffusion est en place)
+        env:
+          LISTE_CLE: ${{ secrets.LISTE_CLE }}
+        run: python _commun/outils/s1.py courriels

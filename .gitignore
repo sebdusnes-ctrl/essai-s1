@@ -1,0 +1,5 @@
+_commun/
+__pycache__/
+*.pyc
+nouveautes.json
+nouvelles_alertes.json
