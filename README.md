@@ -1,18 +1,16 @@
-# Le site de votre section SNES-FSU
+# Le site de la section SNES-FSU : votre collège
 
-Modèle de site pour les S1 de collège de l'académie de Lille : fiches pratiques, stages, HIS, affiche avec QR code.
+## [Ouvrir le site](https://sebdusnes-ctrl.github.io/essai-s1/)
 
-**[Suivre le tutoriel](https://sebdusnes-ctrl.github.io/fiches-snes/tuto-s1/)** ([version PDF](https://sebdusnes-ctrl.github.io/fiches-snes/tuto-s1/tuto-site-section.pdf))
-
-Vous n'avez aucun fichier à modifier ici : tout se règle dans l'espace admin de votre site.
-
-| Fichier | Contenu |
+| | |
 |---|---|
-| `reglages.yaml` | Nom du collège, contacts |
-| `contenu/` | Vos HIS, vos adaptations de fiches, vos propres fiches |
-| `docs/` | Le site, reconstruit chaque matin : ne pas modifier |
-| `liste_diffusion/` | Script Google prêt à copier (2e partie du tutoriel, facultative) |
+| **[Espace admin](https://sebdusnes-ctrl.github.io/essai-s1/admin/)** | Réglages, HIS, adaptation des fiches |
+| **[Contrôle du site](https://sebdusnes-ctrl.github.io/essai-s1/controle.html)** | Ce qui est en place, ce qui reste à faire |
+| **[Affiche avec le QR code](https://sebdusnes-ctrl.github.io/essai-s1/affiche.html)** | À imprimer |
+| **[Tutoriel](https://sebdusnes-ctrl.github.io/fiches-snes/tuto-s1/)** | Installation, usage au quotidien, dépannage |
 
-Les fiches communes, les stages et le programme viennent chaque matin du dépôt
-[fiches-snes](https://github.com/sebdusnes-ctrl/fiches-snes) de la section du collège Joséphine Baker,
-dont le programme s'exécute donc dans votre dépôt.
+Adresse à donner aux collègues : https://sebdusnes-ctrl.github.io/essai-s1/
+
+Cette page et le dossier `docs` sont refaits à chaque construction : ne les modifiez pas, tout se règle dans l'espace admin.
+Les fiches communes, les stages et le programme viennent du dépôt
+[fiches-snes](https://github.com/sebdusnes-ctrl/fiches-snes) de la section du collège Joséphine Baker.
