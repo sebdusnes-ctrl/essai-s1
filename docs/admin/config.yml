@@ -1,0 +1,482 @@
+backend:
+  name: github
+  repo: sebdusnes-ctrl/essai-s1
+  branch: main
+site_url: https://sebdusnes-ctrl.github.io/essai-s1/
+display_url: https://sebdusnes-ctrl.github.io/essai-s1/
+media_folder: images
+public_folder: /images
+editor:
+  preview: false
+output:
+  yaml:
+    quote: double
+collections:
+- name: reglages
+  label: Réglages du site
+  files:
+  - name: reglages
+    label: Réglages du site
+    file: reglages.yaml
+    fields:
+    - name: nom_college
+      label: Nom du collège
+      widget: string
+      hint: Sans le mot « collège », ex. Jean Moulin
+      required: false
+    - name: courriels
+      label: Adresses électroniques de la section
+      widget: list
+      required: false
+      hint: 'Visibles par tout le monde : demandez l’accord de chaque personne. Pas
+        d’adresse académique.'
+      field:
+        name: courriel
+        label: Adresse
+        widget: string
+    - name: correspondant
+      label: Vos correspondant·es
+      widget: string
+      hint: Facultatif, ex. Camille D. (anglais). Avec leur accord.
+      required: false
+    - name: permanence
+      label: Où vous trouver
+      widget: string
+      hint: ex. Panneau syndical en salle des professeurs
+      required: false
+    - name: liste_url
+      label: Adresse de la liste de diffusion
+      widget: string
+      hint: 'Facultatif, 2e partie du tutoriel : adresse finissant par /exec'
+      required: false
+    - name: adresse_site
+      label: Adresse du site
+      widget: string
+      hint: À laisser vide.
+      required: false
+- name: his
+  label: Heures d’information syndicale
+  files:
+  - name: his
+    label: HIS
+    file: contenu/his/his.yaml
+    fields:
+    - name: his
+      label: HIS
+      widget: list
+      summary: '{{fields.date}} {{fields.debut}} {{fields.lieu}}'
+      hint: Une HIS enregistrée s’affiche sur l’accueil ; l’annonce, puis un rappel
+        deux jours avant (délai de prévenance de 48 h), partent tout seuls. Changer
+        la date, l’horaire ou le lieu envoie un courriel « HIS modifiée ». Une HIS
+        annulée reste affichée barrée 7 jours ; une HIS passée disparaît de cette
+        liste après 30 jours.
+      fields:
+      - name: id
+        label: Identifiant (automatique)
+        widget: uuid
+        read_only: true
+      - name: etat
+        label: État
+        widget: select
+        default: prevue
+        options:
+        - label: Prévue
+          value: prevue
+        - label: Annulée
+          value: annulee
+        hint: 'Pour annuler, choisissez « Annulée » sans supprimer l’HIS : un courriel
+          d’annulation part aux inscrit·es.'
+      - name: date
+        label: Date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+      - name: debut
+        label: Début
+        widget: string
+        hint: ex. 12h30
+      - name: fin
+        label: Fin
+        widget: string
+        required: false
+        hint: ex. 13h30
+      - name: lieu
+        label: Lieu
+        widget: string
+        required: false
+      - name: odj
+        label: Ordre du jour
+        widget: text
+        required: false
+      - name: statuts
+        label: Destinataires
+        widget: select
+        multiple: true
+        required: false
+        options:
+        - Professeur·e titulaire
+        - Professeur·e contractuel·le
+        - CPE
+        - Psy-ÉN
+        - AED
+        - AESH
+        - Personnel administratif, social ou de santé
+        - Autre
+        hint: 'Vide : tout le monde.'
+      - name: annoncer
+        label: Envoyer l’annonce et le rappel par courriel
+        widget: boolean
+        default: true
+      - name: annulee_le
+        label: Annulée le (automatique)
+        widget: hidden
+        required: false
+- name: adaptations
+  label: Adapter une fiche
+  files:
+  - name: adaptations
+    label: Adapter une fiche
+    file: contenu/adaptations.yaml
+    fields:
+    - name: adaptations
+      label: Adaptations
+      label_singular: adaptation
+      widget: list
+      required: false
+      summary: '{{fields.fiche}}'
+      fields:
+      - name: fiche
+        label: Fiche
+        widget: select
+        options: &id001
+        - label: 'Mon service · Convocation, ordre de mission : suis-je obligé·e ?'
+          value: suis-je-oblige
+        - label: 'Mon service · Entretien avec la direction : vos droits'
+          value: entretien-direction
+        - label: Mon service · Combien d’heures dois-je faire ?
+          value: maxima-de-service
+        - label: 'Mon service · Heures supplémentaires : HSA et HSE'
+          value: heures-supplementaires
+        - label: Mon service · État VS et emploi du temps
+          value: etat-vs-emploi-du-temps
+        - label: Mon service · Pacte et remplacements de courte durée
+          value: pacte-remplacements
+        - label: Mon service · Missions particulières (IMP)
+          value: missions-particulieres-imp
+        - label: 'Mon service · Réunions : convoqué·e ou convié·e ? Obligatoire ou
+            non ?'
+          value: reunions-obligatoires
+        - label: 'Mon service · Examens (DNB) : surveillance, jury, convocation'
+          value: examens-dnb
+        - label: 'Mon service · Demi-journées banalisées, journée de solidarité, journées
+            académiques : qui doit venir ?'
+          value: demi-journees-banalisees
+        - label: 'Mon service · Heures de vie de classe : ce que disent vraiment les
+            textes'
+          value: heure-de-vie-de-classe
+        - label: 'Mon service · Professeur·es documentalistes : votre service'
+          value: professeurs-documentalistes
+        - label: 'Absences et congés · Enfant malade, PMA : les autorisations d’absence'
+          value: autorisations-absence
+        - label: Absences et congés · Arrêt maladie et temps partiel thérapeutique
+          value: arret-maladie
+        - label: Absences et congés · Congé de longue maladie, congé de longue durée
+          value: conges-longs
+        - label: 'Absences et congés · Naissance et adoption : vos congés'
+          value: naissance-adoption
+        - label: 'Salaire et indemnités · Ma paie : bulletin, retards, erreurs'
+          value: bulletin-de-paie
+        - label: Salaire et indemnités · ISOE et professeur·e principal·e
+          value: isoe-professeur-principal
+        - label: Salaire et indemnités · Exercer en REP ou en REP+
+          value: rep-rep-plus
+        - label: Salaire et indemnités · Frais de déplacement et trajets domicile-travail
+          value: frais-de-deplacement
+        - label: Carrière · Les rendez-vous de carrière
+          value: rendez-vous-de-carriere
+        - label: Carrière · Échelons, hors-classe, classe exceptionnelle
+          value: promotions-de-grade
+        - label: Carrière · Temps partiel et disponibilité
+          value: temps-partiel-disponibilite
+        - label: Carrière · Formation continue, CPF, congé de formation
+          value: formation-cpf
+        - label: 'Carrière · Professeur·es contractuel·les : vos droits'
+          value: professeurs-contractuels
+        - label: 'Carrière · Mutations 2027 : la phase inter'
+          value: mutations-inter-2027
+        - label: 'Carrière · Professeur·es stagiaires : vos droits'
+          value: stagiaires
+        - label: 'Vie de l’établissement · Conseils de classe : participation n’est
+            pas présence'
+          value: conseil-de-classe
+        - label: 'Vie de l’établissement · Punitions : votre compétence, à ne pas
+            confondre avec les sanctions'
+          value: punitions
+        - label: Vie de l’établissement · Conseil pédagogique
+          value: conseil-pedagogique
+        - label: 'Vie de l’établissement · Groupes de besoins, soutien, AP : c’est
+            le CA qui décide'
+          value: organisation-pedagogique
+        - label: Vie de l’établissement · Devoirs faits
+          value: devoirs-faits
+        - label: 'Vie de l’établissement · Cahier de textes, Pronote : vos obligations'
+          value: cahier-de-textes-pronote
+        - label: 'Vie de l’établissement · Élève absent : faut-il tout mettre en ligne
+            ?'
+          value: continuite-pedagogique
+        - label: 'Vie de l’établissement · Devoirs communs, brevets blancs : obligatoires
+            ?'
+          value: devoirs-communs-examens-blancs
+        - label: Vie de l’établissement · Sorties et voyages scolaires
+          value: sorties-et-voyages
+        - label: 'Vie de l’établissement · « Quart d’heure lecture » : peut-on l’imposer
+            ?'
+          value: quart-heure-lecture
+        - label: 'Vie de l’établissement · Manuels et outils numériques : qui choisit
+            ?'
+          value: manuels-numerique
+        - label: 'Conseil d’administration · Le CA : ce qu’il décide, ce qu’il ne
+            décide pas'
+          value: ca-ce-qu-il-decide
+        - label: 'Conseil d’administration · Faire vivre le CA : convocation, quorum,
+            votes, procès-verbal'
+          value: ca-fonctionnement
+        - label: 'Conseil d’administration · Commission permanente : la faire exister'
+          value: commission-permanente
+        - label: 'Conseil d’administration · DHG : la répartition des heures se vote
+            en CA'
+          value: dhg-repartition
+        - label: 'Conseil d’administration · IMP et décharges : ce que vote le CA'
+          value: imp-en-ca
+        - label: Conseil d’administration · Le budget de l’établissement
+          value: budget-etablissement
+        - label: Conseil d’administration · Règlement intérieur, sanctions, portable
+          value: reglement-interieur
+        - label: Conseil d’administration · Commission éducative et conseil de discipline
+          value: conseil-de-discipline
+        - label: Conseil d’administration · Sanctions disciplinaires et sursis
+          value: sanctions-et-sursis
+        - label: Conseil d’administration · Projet d’établissement, contrat d’objectifs,
+            auto-évaluation
+          value: projet-etablissement
+        - label: 'Conseil d’administration · Élections au CA : listes, vote, mandat'
+          value: elections-ca
+        - label: Santé et sécurité au travail · Le registre santé et sécurité au travail
+            (RSST)
+          value: registre-sst
+        - label: 'Santé et sécurité au travail · Agressé·e, menacé·e, diffamé·e :
+            la protection fonctionnelle'
+          value: protection-fonctionnelle
+        - label: 'Santé et sécurité au travail · Canicule : que faire ?'
+          value: canicule
+        - label: 'Santé et sécurité au travail · Accident de service, de trajet, maladie
+            professionnelle : le CITIS'
+          value: accident-de-service
+        - label: 'Santé et sécurité au travail · Danger grave et imminent : le droit
+            de retrait'
+          value: droit-de-retrait
+        - label: Santé et sécurité au travail · Mutuelle obligatoire et prévoyance
+          value: mutuelle-prevoyance
+        - label: Droits syndicaux et libertés · L’heure d’information syndicale (HIS)
+          value: heure-information-syndicale
+        - label: 'Droits syndicaux et libertés · Stage de formation syndicale : 12
+            jours par an'
+          value: stage-syndical
+        - label: 'Droits syndicaux et libertés · Obéir, se conformer, « devoir de
+            réserve » : ce que dit vraiment le droit'
+          value: devoir-de-reserve
+        - label: 'Droits syndicaux et libertés · Cumul d’activités : ce qui est permis'
+          value: cumul-activites
+        - label: 'Droits syndicaux et libertés · Élections professionnelles : du 3
+            au 10 décembre 2026'
+          value: elections-professionnelles
+        - label: Droits syndicaux et libertés · Faire grève
+          value: faire-greve
+        - label: 'Droits syndicaux et libertés · Harcèlement, violences sexistes et
+            sexuelles : vos droits'
+          value: harcelement-violences-sexistes
+        - label: 'Élèves à besoins particuliers · PAI et PPS : quelles différences
+            ?'
+          value: pai-pps
+        - label: 'Élèves à besoins particuliers · Robot de téléprésence (Ted-I) :
+            volontariat obligatoire'
+          value: robot-ted-i
+        - label: 'AED et AESH · AED : contrat, temps de travail, rémunération'
+          value: aed-contrat
+        - label: 'AED et AESH · AED : vos missions, et rien que vos missions'
+          value: aed-missions
+        - label: 'AED et AESH · AED : vidéosurveillance, mobilisations, grève à l’internat'
+          value: aed-limites
+        - label: 'AED et AESH · AESH : contrat, salaire, mutuelle'
+          value: aesh-contrat
+        - label: 'AED et AESH · AESH : emploi du temps et temps de travail'
+          value: aesh-emploi-du-temps
+        - label: 'AED et AESH · AESH : vos missions et leurs limites'
+          value: aesh-missions
+        - label: 'TZR · TZR : affectation et suppléances'
+          value: tzr-affectation
+        - label: 'TZR · TZR : ISSR et frais de déplacement'
+          value: tzr-indemnites
+      - name: encadre
+        label: Encadré « Dans notre collège »
+        widget: text
+        hint: Ajouté à la fiche. **gras** pour mettre en gras.
+        required: false
+      - name: points
+        label: Points à remplacer ou à retirer
+        label_singular: point
+        widget: list
+        required: false
+        summary: '{{fields.debut}}'
+        fields:
+        - name: debut
+          label: Début du point d’origine
+          widget: text
+          hint: Copiez les dix premiers mots depuis la fiche.
+        - name: nouveau
+          label: Votre texte
+          widget: text
+          hint: 'Vide : le point est retiré. **gras** pour mettre en gras.'
+          required: false
+      - name: masquer
+        label: Masquer toute la fiche
+        widget: boolean
+        hint: La page disparaît du site.
+        required: false
+        default: false
+- name: fiches_locales
+  label: Nos propres fiches
+  files:
+  - name: fiches_locales
+    label: Nos propres fiches
+    file: contenu/fiches_locales.yaml
+    fields:
+    - name: fiches
+      label: Fiches
+      label_singular: fiche
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+      - name: id
+        label: Adresse de la page
+        widget: string
+        pattern:
+        - ^[a-z0-9-]+$
+        - minuscules sans accent, chiffres et tirets
+        hint: 'ex. salle-des-profs. Ne plus la changer ensuite : elle est dans le
+          QR code.'
+      - name: resume
+        label: Résumé (une ligne)
+        widget: string
+        hint: ''
+        required: false
+      - name: en_bref
+        label: En bref
+        widget: list
+        hint: '**gras** pour mettre en gras.'
+        required: true
+        field:
+          name: point
+          label: Point
+          widget: text
+      - name: textes
+        label: Ce que disent les textes
+        widget: list
+        hint: '**gras** pour mettre en gras.'
+        required: false
+        field:
+          name: point
+          label: Point
+          widget: text
+      - name: agir
+        label: Ce que vous pouvez faire
+        widget: list
+        hint: '**gras** pour mettre en gras.'
+        required: false
+        field:
+          name: point
+          label: Point
+          widget: text
+      - name: source
+        label: Source
+        widget: string
+        hint: ex. Règlement intérieur voté au CA du 12/11/2026
+        required: false
+- name: calendrier
+  label: Nos échéances
+  files:
+  - name: calendrier
+    label: Nos échéances
+    file: contenu/calendrier.yaml
+    fields:
+    - name: echeances
+      label: Échéances
+      label_singular: échéance
+      widget: list
+      required: false
+      hint: Affichées en haut de l’accueil pendant leur période, en plus du calendrier
+        commun.
+      summary: '{{fields.titre}} ({{fields.du}} → {{fields.au}})'
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+      - name: texte
+        label: Texte court
+        widget: text
+        hint: ''
+        required: false
+      - name: du
+        label: Du (JJ/MM)
+        widget: string
+      - name: au
+        label: Au (JJ/MM)
+        widget: string
+      - name: fiches
+        label: Fiches à remonter
+        widget: select
+        hint: ''
+        required: false
+        multiple: true
+        options: *id001
+- name: textes
+  label: Textes du site
+  files:
+  - name: textes
+    label: Textes du site
+    file: contenu/textes.yaml
+    fields:
+    - name: titre_site
+      label: Titre du site
+      widget: string
+      hint: 'Vide : texte commun, « Fiches pratiques SNES-FSU… »'
+      required: false
+    - name: accroche
+      label: Accroche de l’accueil
+      widget: text
+      hint: 'Vide : texte commun, « Vos droits, vos obligations, en clair. Fiches
+        tirées des publications nationales du SNES-FSU.… »'
+      required: false
+    - name: esprit
+      label: Encadré « Faire valoir ses droits »
+      widget: text
+      hint: 'Vide : texte commun, « **Faire valoir ses droits, ce n’est pas entrer
+        en conflit.** Dans bien des établissements, le dialogue avec la… »'
+      required: false
+    - name: note_pied
+      label: Note en bas de page
+      widget: text
+      hint: 'Vide : texte commun, « Fiches de synthèse rédigées par des sections SNES-FSU
+        à partir des publications nationales du SNES-FSU. En cas… »'
+      required: false
+    - name: inscription_intro
+      label: 'Page Inscription : introduction'
+      widget: text
+      hint: 'Vide : texte commun, « **Facultatif** : le site reste entièrement consultable
+        sans inscription. En vous inscrivant, vous êtes prévenu… »'
+      required: false
