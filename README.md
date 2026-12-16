@@ -1,4 +1,4 @@
-# Le site de la section SNES-FSU : votre collège
+# Le site de la section SNES-FSU : Collège des Acheugés
 
 ## [Ouvrir le site](https://sebdusnes-ctrl.github.io/essai-s1/)
 
